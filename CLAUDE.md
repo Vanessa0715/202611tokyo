@@ -28,6 +28,22 @@ VITE_FIREBASE_MESSAGING_SENDER_ID=
 VITE_FIREBASE_APP_ID=
 ```
 
+### 資料庫安全規則（白名單制）
+
+`database.rules.json` 限制只有 `/members/{uid} = true` 名單裡的裝置可以讀寫 `itinerary`、`prep`、`packing`、`spots`；`/members` 本身禁止 App 讀寫，只能用 Firebase MCP 工具或 CLI 以管理員權限寫入。
+
+**換手機、換瀏覽器、清除瀏覽資料（含無痕模式）都會讓 Firebase 產生一個新的匿名 UID**，不在名單裡就會被規則擋下、看不到任何行程。遇到「怎麼打不開」，先確認是不是新裝置：
+
+1. 用 Firebase CLI 匯出目前的匿名使用者清單，找出沒看過的新 UID：
+   ```bash
+   firebase auth:export /tmp/auth-export.json --project tokyo-kaede-2026 --format=json
+   ```
+2. 確認是自己人之後，把新 UID 加進 `/members`（只動這個節點，別的都不要碰）：
+   ```bash
+   firebase database:set /members/<新UID> -d true --project tokyo-kaede-2026 -f
+   ```
+3. 不需要重新部署規則，寫入 `/members` 立刻生效。
+
 ## 功能模組
 
 | 模組 | 說明 |

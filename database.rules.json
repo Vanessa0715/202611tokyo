@@ -1,6 +1,21 @@
 {
   "rules": {
-    ".read": "auth != null",
-    ".write": "auth != null"
+    "members": { ".read": false, ".write": false },
+    "itinerary": {
+      ".read": "auth != null && root.child('members').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('members').child(auth.uid).val() === true"
+    },
+    "prep": {
+      ".read": "auth != null && root.child('members').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('members').child(auth.uid).val() === true"
+    },
+    "packing": {
+      ".read": "auth != null && root.child('members').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('members').child(auth.uid).val() === true"
+    },
+    "spots": {
+      ".read": "auth != null && root.child('members').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('members').child(auth.uid).val() === true"
+    }
   }
 }
